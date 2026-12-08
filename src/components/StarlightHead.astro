@@ -1,0 +1,13 @@
+---
+import { BASE, CANONICAL_ORIGIN, canonicalUrl } from "../canonical.mjs";
+
+// Starlight's head, with the canonical URL and the sitemap of the page's canonical home.
+const canonical = canonicalUrl(Astro.url.pathname, import.meta.env.BASE_URL);
+const head = Astro.locals.starlightRoute.head.map((entry) => {
+  if (entry.tag === "link" && entry.attrs?.rel === "canonical") return { ...entry, attrs: { ...entry.attrs, href: canonical } };
+  if (entry.tag === "link" && entry.attrs?.rel === "sitemap") return { ...entry, attrs: { ...entry.attrs, href: `${CANONICAL_ORIGIN}${BASE}sitemap-index.xml` } };
+  if (entry.tag === "meta" && entry.attrs?.property === "og:url") return { ...entry, attrs: { ...entry.attrs, content: canonical } };
+  return entry;
+});
+---
+{head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}

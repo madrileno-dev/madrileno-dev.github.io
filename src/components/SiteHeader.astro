@@ -2,9 +2,10 @@
 import BrandLogo from "./BrandLogo.astro";
 import SiteNav from "./SiteNav.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import { withBase } from "../site.ts";
 ---
 <header class="m-header">
-  <a class="m-header__brand" href="/" aria-label="madrileño home"><BrandLogo height={32} /></a>
+  <a class="m-header__brand" href={withBase("/")} aria-label="madrileño home"><BrandLogo height={32} /></a>
   <div class="m-header__right">
     <SiteNav />
     <span class="m-header__divider" aria-hidden="true"></span>

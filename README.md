@@ -18,3 +18,5 @@ Feature icons on the landing page are from [Lucide](https://lucide.dev) (ISC).
 ## Deploy
 
 GitHub Pages, from `.github/workflows/deploy.yml`, on push to `main`, on a `docs-updated` repository dispatch sent by the madrileno repo, or manually.
+
+`scripts/build-pages.sh` builds two copies: madrileno.dev at the root, and the copy iteratorshq.com serves at `/open-source/madrileno/`. Canonical tags of both point at iteratorshq.com.

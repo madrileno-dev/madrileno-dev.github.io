@@ -2,21 +2,25 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightLinksValidator from "starlight-links-validator";
 import { readFileSync } from "node:fs";
+import { BASE, CANONICAL_ORIGIN } from "./src/canonical.mjs";
 
-const site = process.env.SITE_URL || "https://madrileno-dev.github.io";
+// Defaults build the copy served at iteratorshq.com; SITE_URL and SITE_BASE build another copy.
+const site = process.env.SITE_URL || CANONICAL_ORIGIN;
+const base = process.env.SITE_BASE || BASE;
 const sidebar = JSON.parse(readFileSync(new URL("./src/generated/sidebar.json", import.meta.url), "utf8"));
 
 export default defineConfig({
   site,
-  base: "/",
+  base,
   trailingSlash: "always",
-  redirects: { "/docs/": "/docs/getting-started/" },
+  redirects: { "/docs/": `${base}docs/getting-started/` },
   integrations: [
     starlight({
       title: "madrileño",
       favicon: "/favicon.svg",
       customCss: ["./src/styles/starlight.css"],
       components: {
+        Head: "./src/components/StarlightHead.astro",
         SiteTitle: "./src/components/StarlightSiteTitle.astro",
         SocialIcons: "./src/components/StarlightSocialIcons.astro",
         ThemeSelect: "./src/components/StarlightThemeSelect.astro",
@@ -32,7 +36,7 @@ export default defineConfig({
       expressiveCode: {
         shiki: { langAlias: { hocon: "properties" } },
       },
-      plugins: [starlightLinksValidator({ errorOnLocalLinks: false, exclude: ["/support/", "/manifesto/"] })],
+      plugins: [starlightLinksValidator({ errorOnLocalLinks: false, exclude: ["/support/", "/manifesto/", `${base}support/`, `${base}manifesto/`] })],
     }),
   ],
 });

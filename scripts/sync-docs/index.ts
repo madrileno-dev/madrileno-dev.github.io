@@ -2,6 +2,9 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { buildSidebar, extractTitle, parseDocsIndex, renderPage, rewriteLinks } from "./transform.ts";
+import { BASE } from "../../src/canonical.mjs";
+
+const SITE_BASE = process.env.SITE_BASE || BASE;
 
 const EDIT_BASE = "https://github.com/madrileno-dev/madrileno/edit/main";
 
@@ -50,7 +53,7 @@ function sync(opts: Options): void {
     const source = `docs/${name}.md`;
     const { title, body } = extractTitle(readFileSync(join(docsDir, `${name}.md`), "utf8"), source);
     titles.set(name, title);
-    const rewritten = rewriteLinks(body, { sourceDir: "docs", ref: opts.ref, docExists });
+    const rewritten = rewriteLinks(body, { sourceDir: "docs", ref: opts.ref, docExists, base: SITE_BASE });
     writeFileSync(
       join(outDocs, `${name}.md`),
       renderPage({ title, description: descriptions.get(name), editUrl: `${EDIT_BASE}/${source}`, body: rewritten }),
@@ -65,7 +68,7 @@ function sync(opts: Options): void {
       title: "Getting started",
       description: descriptions.get("getting-started"),
       editUrl: `${EDIT_BASE}/README.md`,
-      body: rewriteLinks(readme.body, { sourceDir: ".", ref: opts.ref, docExists }),
+      body: rewriteLinks(readme.body, { sourceDir: ".", ref: opts.ref, docExists, base: SITE_BASE }),
     }),
   );
 
