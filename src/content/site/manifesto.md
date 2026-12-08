@@ -60,4 +60,3 @@ It isn't a claim that big companies are doing it wrong. They have different prob
 
 madrileño is these twelve points written as code, and the standard we judge it against.
 
-Written by the [team](/support/) behind madrileño.

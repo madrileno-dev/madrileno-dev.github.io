@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
+import { withBase } from "../../site.ts";
 const entry = await getEntry("site", "manifesto");
 if (!entry) throw new Error("src/content/site/manifesto.md is missing");
 const { Content } = await render(entry);
@@ -10,6 +11,7 @@ const { Content } = await render(entry);
       <p class="m-eyebrow">Manifesto</p>
       <h1>{entry.data.title}</h1>
       <Content />
+      <p>Written by the <a href={withBase("/support/")}>team</a> behind madrileño.</p>
     </article>
   </div>
 </section>

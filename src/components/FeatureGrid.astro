@@ -11,6 +11,7 @@ import activity from "lucide-static/icons/activity.svg?raw";
 import mail from "lucide-static/icons/mail.svg?raw";
 import globe from "lucide-static/icons/globe.svg?raw";
 import databaseZap from "lucide-static/icons/database-zap.svg?raw";
+import { withBase } from "../site.ts";
 
 const icons: Record<string, string> = {
   "key-round": keyRound, "calendar-clock": calendarClock, mailbox, radio, "plug-zap": plugZap, flag,
@@ -40,7 +41,7 @@ const iconSvg = (name: string) =>
 ---
 <div class="m-grid">
   {features.map((f) => (
-    <a class="m-card feature" href={f.href}>
+    <a class="m-card feature" href={withBase(f.href)}>
       <span class="feature__icon"><Fragment set:html={iconSvg(f.icon)} /></span>
       <h3>{f.title}</h3>
       <p>{f.text}</p>

@@ -4,7 +4,7 @@ import Reveal from "../components/Reveal.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
 import IteratorsLogo from "../components/icons/IteratorsLogo.astro";
 import GithubMark from "../components/icons/GithubMark.astro";
-import { links } from "../site.ts";
+import { links, withBase } from "../site.ts";
 const commands = [
   `git clone ${links.repo}`,
   "cd madrileno",
@@ -25,7 +25,7 @@ const description =
         <h1>A production backend. Yours from the first commit.</h1>
         <p class="hero__lede">Wired for coding assistants from day one: a live compile-and-test loop and docs the assistant reads as its knowledge base. Scala 3 underneath, so the compiler catches what tests would miss. Auth, background jobs, durable events and feature flags are already in place, and one script makes the code yours.</p>
         <div class="m-actions">
-          <a class="m-button m-button--primary" href="/docs/getting-started/">Get started</a>
+          <a class="m-button m-button--primary" href={withBase("/docs/getting-started/")}>Get started</a>
           <a class="m-button" href={links.repo} rel="noopener"><GithubMark size={18} />GitHub</a>
         </div>
       </div>
@@ -58,7 +58,7 @@ const description =
       <Reveal>
         <p>A committed <code>.mcp.json</code> gives Claude Code two servers: Metals, for a live compile-and-test loop, and the madrileno MCP server, a read-only view of the upstream template. The docs on this site double as the assistant's knowledge base.</p>
         <p>Ask for a new module and the assistant scaffolds it the way the existing ones are built, then compiles and runs the tests before it reports back.</p>
-        <a class="m-button" href="/docs/ai-assisted-dev/">How the setup works</a>
+        <a class="m-button" href={withBase("/docs/ai-assisted-dev/")}>How the setup works</a>
       </Reveal>
     </div>
   </section>
@@ -73,8 +73,8 @@ const description =
         <p><code>init-project</code> renames the package, strips the wine-auction demo and removes the template licence. What remains is your repository. Nothing at runtime depends on madrileño.</p>
         <p>When the template improves, pull the parts you want. The upstream guide walks through the diff and the pin that keeps your assistant's reference in sync.</p>
         <div class="m-actions">
-          <a class="m-button" href="/docs/scripts/">The scripts</a>
-          <a class="m-button" href="/docs/updating-from-upstream/">Updating from upstream</a>
+          <a class="m-button" href={withBase("/docs/scripts/")}>The scripts</a>
+          <a class="m-button" href={withBase("/docs/updating-from-upstream/")}>Updating from upstream</a>
         </div>
       </Reveal>
     </div>
@@ -83,7 +83,7 @@ const description =
   <section class="m-section" id="manifesto">
     <div class="m-container two-col">
       <Reveal><p class="m-eyebrow">Why it exists</p><h2>Twelve things we've learned building products in small teams.</h2></Reveal>
-      <Reveal><p>The choices behind madrileño, and the standard we judge it against.</p><a class="m-button" href="/manifesto/">Read the manifesto</a></Reveal>
+      <Reveal><p>The choices behind madrileño, and the standard we judge it against.</p><a class="m-button" href={withBase("/manifesto/")}>Read the manifesto</a></Reveal>
     </div>
   </section>
 
@@ -100,7 +100,7 @@ const description =
         <li><strong>Functional and explicit.</strong> Immutable data, pure functions, outcomes as values. Failure modes readable in a signature.</li>
         <li><strong>Pluggable and pragmatic.</strong> Delete what you do not need. Swap what does not fit. Prefer the pattern you can still read in a year.</li>
       </Reveal>
-      <Reveal><a class="m-button" href="/docs/principles/">Read the principles</a></Reveal>
+      <Reveal><a class="m-button" href={withBase("/docs/principles/")}>Read the principles</a></Reveal>
     </div>
   </section>
 
@@ -128,7 +128,7 @@ const description =
         <p>madrileño is built and maintained by Iterators, a software consulting company. We start teams on the template, build products on it, and stay on call once they ship.</p>
         <p class="m-muted">Kickoff, full build, architecture review, ongoing support.</p>
         <div class="m-actions">
-          <a class="m-button m-button--primary" href="/support/">How we help</a>
+          <a class="m-button m-button--primary" href={withBase("/support/")}>How we help</a>
           <a class="m-button" href={links.iteratorsContact} rel="noopener">Schedule a call</a>
         </div>
       </Reveal>

@@ -29,6 +29,8 @@ export type LinkContext = {
   sourceDir: "docs" | ".";
   ref: string;
   docExists: (name: string) => boolean;
+  /** The path the site is served below, for example "/open-source/madrileno/". Links between docs pages start with it. */
+  base?: string;
 };
 
 const LINK_RE = /\[([^\]]*)\]\(([^)\s]+)(\s+"[^"]*")?\)/g;
@@ -50,12 +52,13 @@ function rewriteTarget(target: string, ctx: LinkContext): string {
   const hash = hashAt === -1 ? "" : target.slice(hashAt);
   const repoPath = normalizePath([...(ctx.sourceDir === "docs" ? ["docs"] : []), ...path.split("/")]);
 
-  if (repoPath === "README.md") return `/docs/getting-started/${hash}`;
-  if (repoPath === "docs/README.md") return `/docs/${hash}`;
+  const base = (ctx.base ?? "").replace(/\/$/, "");
+  if (repoPath === "README.md") return `${base}/docs/getting-started/${hash}`;
+  if (repoPath === "docs/README.md") return `${base}/docs/${hash}`;
   const doc = /^docs\/([^/]+)\.md$/.exec(repoPath);
   if (doc) {
     if (!ctx.docExists(doc[1])) throw new Error(`unresolvable link: ${target}`);
-    return `/docs/${doc[1]}/${hash}`;
+    return `${base}/docs/${doc[1]}/${hash}`;
   }
   if (repoPath.endsWith(".md") && repoPath.startsWith("docs/")) {
     throw new Error(`unresolvable link: ${target}`);

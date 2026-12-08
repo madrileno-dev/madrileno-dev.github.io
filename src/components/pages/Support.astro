@@ -1,7 +1,7 @@
 ---
 import Reveal from "../Reveal.astro";
 import IteratorsLogo from "../icons/IteratorsLogo.astro";
-import { links } from "../../site.ts";
+import { links, withBase } from "../../site.ts";
 
 
 const offers = [
@@ -32,7 +32,7 @@ const offers = [
     </Reveal>
     <Reveal>
       <p>Project after project, the first two months looked the same: sign-in, background jobs, events that can't be lost, flags, tracing. Work nobody is paying you to do twice.</p>
-      <p>So we stopped rebuilding it. madrileño is that work in the open, on the same terms we use ourselves, and the <a href="/manifesto/">manifesto</a> is the reasoning behind it. Hiring us buys the part that doesn't fit in a repository: the judgement about what to keep, what to delete and what to build next.</p>
+      <p>So we stopped rebuilding it. madrileño is that work in the open, on the same terms we use ourselves, and the <a href={withBase("/manifesto/")}>manifesto</a> is the reasoning behind it. Hiring us buys the part that doesn't fit in a repository: the judgement about what to keep, what to delete and what to build next.</p>
     </Reveal>
   </div>
 </section>

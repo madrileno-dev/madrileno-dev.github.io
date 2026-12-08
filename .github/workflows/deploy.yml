@@ -38,10 +38,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - run: pnpm sync --madrileno .sources/madrileno --brand .sources/brand --ref main
-      - run: pnpm build
+      - run: sh scripts/build-pages.sh
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
+          ROOT_SITE_URL: ${{ vars.SITE_URL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

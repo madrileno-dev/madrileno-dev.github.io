@@ -1,12 +1,13 @@
 ---
-import { links } from "../site.ts";
+import { links, withBase } from "../site.ts";
 ---
 <footer class="m-footer">
   <div class="m-container m-footer__row">
     <p class="m-muted">Apache-2.0. Projects generated from the template are yours to license.</p>
     <nav aria-label="Footer">
       <a href={links.org} rel="noopener">github.com/madrileno-dev</a>
-      <a href="/support/">Support</a>
+      <a href={links.iteratorsOpenSource} rel="noopener">Iterators open source</a>
+      <a href={withBase("/support/")}>Support</a>
     </nav>
   </div>
 </footer>
